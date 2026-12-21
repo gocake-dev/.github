@@ -1,0 +1,29 @@
+name: Profile Hygiene
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify profile Markdown and links
+        run: |
+          test -s profile/README.md
+          python3 - << 'PY'
+          import pathlib, re, sys
+          text = pathlib.Path("profile/README.md").read_text(encoding="utf-8")
+          assert "gocake-dev/gocake" in text, "missing gocake link"
+          assert "gocake-dev/gocake-saas" in text, "missing gocake-saas link"
+          assert "gocake-dev/gophercrm" in text, "missing gophercrm link"
+          assert "/Users/" not in text, "found hardcoded local path"
+          print("profile/README.md OK")
+          PY

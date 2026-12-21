@@ -5,33 +5,32 @@
 **Batteries-included, convention-over-configuration full-stack web & JSON API framework for Go.**  
 Modeled on CakePHP 5 — built for both humans and AI coding agents: less boilerplate, fewer tokens, single static Go binary, zero Node/npm build step.
 
-[![Release](https://img.shields.io/github/v/release/gocake-dev/gocake?label=release&color=00ADD8)](https://github.com/gocake-dev/gocake/releases/tag/v0.3.0)
+[![Release](https://img.shields.io/github/v/release/gocake-dev/gocake?label=release&color=00ADD8)](https://github.com/gocake-dev/gocake/releases/tag/v0.4.0)
 [![CI](https://img.shields.io/github/actions/workflow/status/gocake-dev/gocake/ci.yml?branch=main&label=CI)](https://github.com/gocake-dev/gocake/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/badge/docs-gocake--dev.github.io-2563EB)](https://gocake-dev.github.io/gocake/)
 [![Go 1.27+](https://img.shields.io/badge/Go-1.27%2B-00ADD8?logo=go&logoColor=white)](https://pkg.go.dev/github.com/gocake-dev/gocake)
 [![License: MIT](https://img.shields.io/badge/license-MIT-16A34A)](https://github.com/gocake-dev/gocake/blob/main/LICENSE)
 
-[Documentation](https://gocake-dev.github.io/gocake/) · [Agent Skill](https://gocake-dev.github.io/gocake/SKILL.md) · [`llms.txt`](https://gocake-dev.github.io/gocake/llms.txt) · [`gocake`](https://github.com/gocake-dev/gocake) · [`gocake-saas`](https://github.com/gocake-dev/gocake-saas)
+[Documentation](https://gocake-dev.github.io/gocake/) · [Agent Skill](https://gocake-dev.github.io/gocake/SKILL.md) · [`llms.txt`](https://gocake-dev.github.io/gocake/llms.txt) · [`gocake`](https://github.com/gocake-dev/gocake) · [`gocake-saas`](https://github.com/gocake-dev/gocake-saas) · [`gophercrm`](https://github.com/gocake-dev/gophercrm) · [Case Study](https://gocake-dev.github.io/gocake/case-study-gophercrm-history/)
 
 </div>
 
 ---
 
-## Ecosystem Architecture (Two-Repo Discipline)
+## Ecosystem Architecture
 
-GoCake keeps core framework primitives strictly separated from product/SaaS verticals. The core framework stays lean and domain-agnostic; multi-tenant kits and business plugins live downstream as clean `core.Plugin` slices.
+GoCake keeps core framework primitives strictly separated from product verticals. The core framework stays lean and domain-agnostic; multi-tenant kits and real-world applications live downstream as clean consumers.
 
 ```text
 +-----------------------------------------------------------------------------+
 |                         Downstream Apps & Verticals                         |
-|  github.com/gocake-dev/gocake-saas  (template & core.Plugin reference)      |
-|  - Vertical slices: auth | tenancy | billing | activity | admin             |
-|  - Go html/template + vendored HTMX (zero Node/npm), strict CSP nonces      |
+|  github.com/gocake-dev/gocake-saas (v0.1.0)  — Zero-Node HTMX SaaS kit      |
+|  github.com/gocake-dev/gophercrm (v2.0.0-alpha.1) — Headless API + SPA CRM  |
 +--------------------------------------+--------------------------------------+
                                        | imports github.com/gocake-dev/gocake
                                        v
 +-----------------------------------------------------------------------------+
-|                    github.com/gocake-dev/gocake (v0.3.0)                    |
+|                    github.com/gocake-dev/gocake (v0.4.0)                    |
 |  Lean, domain-agnostic full-stack web & JSON REST API framework for Go      |
 |  - *orm.Table[E] & migrations  | *scaffold.Scaffold[E] | bake & gocake CLI  |
 |  - authentication & AuthZ      | jobs & cron Scheduler | mailer transports  |
@@ -41,8 +40,9 @@ GoCake keeps core framework primitives strictly separated from product/SaaS vert
 
 | Repository | Role | Highlights |
 |---|---|---|
-| [**`gocake`**](https://github.com/gocake-dev/gocake) | Core Framework (`v0.3.0`) | Generic ORM (`*orm.Table[E]`), declarative `*scaffold.Scaffold[E]`, Web+Bearer auth & OAuth2+PKCE + verify/reset flows, pure-Go DB-backed `jobs` & cron, `mailer` HTTP transports + `DeliverLater`, `realtime` SSE & hardened WebSockets (`coder/websocket`), zero-lock-in `deploy`, `cake inspect --json`, `cake dev`, `gocake new`. Tested across SQLite, PostgreSQL, and MariaDB with `-race`. |
-| [**`gocake-saas`**](https://github.com/gocake-dev/gocake-saas) | Official SaaS Template | Multi-tenant SaaS starter template & extractable `core.Plugin` reference architecture (`auth`, `tenancy`, `billing`, `activity`, `admin`) using GoCake + HTMX (zero Node/npm build pipeline, strict CSP nonces, single static Go binary). |
+| [**`gocake`**](https://github.com/gocake-dev/gocake) | Core Framework (`v0.4.0`) | Generic ORM (`*orm.Table[E]`, `WriteZero`, snapshot `Original`), declarative HTML & headless JSON `*scaffold.Scaffold[E]`, `gocake new --api`, Web+Bearer/JWT auth & OAuth2+PKCE, RBAC scaffold binding, pure-Go DB-backed `jobs` & cron, `mailer` HTTP transports, `realtime` SSE & WebSockets, `client.NewSafeHTTPClient`, `cake inspect --json`, `cake dev`. Tested across SQLite, PostgreSQL, and MariaDB with `-race`. |
+| [**`gocake-saas`**](https://github.com/gocake-dev/gocake-saas) | Official SaaS Template (`v0.1.0`) | Multi-tenant SaaS starter template & extractable `core.Plugin` reference architecture (`auth`, `tenancy`, `billing`, `activity`, `admin`) using GoCake + vendored HTMX (zero Node/npm build pipeline, strict CSP nonces, single static Go binary). |
+| [**`gophercrm`**](https://github.com/gocake-dev/gophercrm) | Headless API + SPA CRM (`v2.0.0-alpha.1`) | Real-world CRM monorepo built on GoCake `v0.4.0` (`scaffold.NewAPI`, JWT + RBAC, webhooks, forms, automations, AEO visibility) + React/Vite UI, 3-DB verified, hardened production defaults, and [Case Study 1](https://gocake-dev.github.io/gocake/case-study-gophercrm-history/) comparing it against the hand-assembled [`florinel-chis/GopherCRM`](https://github.com/florinel-chis/GopherCRM) v1.4.x codebase. |
 
 ---
 
